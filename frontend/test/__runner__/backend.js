@@ -77,7 +77,7 @@ export const BackendResource = createSharedResource("BackendResource", {
       );
       while (!await isReady(server.host)) {
         if (!process.env["CI"]) {
-          // disable for CI since it break's CircleCI's no_output_timeout
+          // Disable progress output in CI.
           process.stdout.write(".");
         }
         await delay(500);
